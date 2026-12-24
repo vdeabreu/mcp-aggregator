@@ -63,6 +63,7 @@ Not relayed: resources, completions, sampling, elicitation and notifications.
 3. **Start it** behind a TLS reverse proxy (`deploy/apache`, `deploy/caddy`):
 
    ```bash
+   mkdir -m 700 data   # before the first start, or Docker creates it owned by root
    docker compose up -d --build
    ```
 
