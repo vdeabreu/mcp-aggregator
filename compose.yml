@@ -1,0 +1,25 @@
+services:
+  mcp-aggregator:
+    build: .
+    container_name: mcp-aggregator
+    env_file: .env
+    # Host network, so the upstreams are reached on their loopback ports
+    # (127.0.0.1:<port>/mcp), which their Host check accepts, and without going
+    # through a reverse proxy that may restrict /mcp to some client addresses.
+    # The server itself listens on 127.0.0.1:8769 only; the reverse proxy is the public side.
+    network_mode: host
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
