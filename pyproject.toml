@@ -15,7 +15,7 @@ classifiers = [
 ]
 dependencies = [
     # Pinned: aggregator.py overrides a few private handlers of MCPServer.
-    "mcp==2.3.0",
+    "mcp==2.4.0",
     "uvicorn>=0.30",
 ]
 
